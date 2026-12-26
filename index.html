@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Mariks examenplanner</title>
+<meta name="claude:search" content="Persoonlijke examenplanner in het Nederlands voor de examens van januari 2027. Je plant studieblokken, volgt per hoofdstuk leerstatus, moeilijkheid en herhalingen, en houdt taken, deadlines, gewoontes en gymsessies bij. Saliegroen studiedashboard met aftelklok, voortgangsringen, inzichten en een chat die de planner aanpast.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<div class="lucht" aria-hidden="true"></div>
+<header class="top">
+  <a class="logo" href="#home" aria-label="Naar home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C4 10 9 4 20 4c0 11-5 16-13 15M5 21c1-5 4-9 9-11"/></svg></a>
+  <nav id="nav" class="scroll" aria-label="Hoofdmenu"><a href="#home">Home</a><a href="#planning">Planning</a><a href="#vakken">Vakken</a><a href="#voortgang">Voortgang</a><a href="#deadlines">Deadlines</a><a href="#taken">Taken</a></nav>
+  <div class="kn2"><a href="#chat" aria-label="Chat" title="Chat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a><a href="#instellingen" aria-label="Instellingen" title="Instellingen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M18 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM10 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg><i id="sync" class="sync"></i></a><button type="button" id="dgk" class="kn" data-act="dagelijks" aria-expanded="false" aria-controls="dagelijks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7"/></svg><span>Dagelijks</span></button></div>
+</header>
+<main id="main"></main>
+<div id="sluier" data-act="dagelijks" hidden></div>
+<aside id="dagelijks" aria-labelledby="dgt" inert></aside>
+<div id="laden" hidden><div class="kaart"><b>Je planner wordt opgehaald…</b><p>Dit gebeurt alleen de eerste keer op een nieuw toestel.</p><button type="button" class="kn zacht">Niet wachten</button></div></div>
+<div id="toasts" popover="manual"></div>
+<div id="tip" role="tooltip" hidden></div>
+<script src="config.js"></script>
+<script src="kern.js"></script>
+<script src="sync.js"></script>
+<script src="paginas.js"></script>
+<script src="dialogen.js"></script>
+<script src="chat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
