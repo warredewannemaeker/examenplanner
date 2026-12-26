@@ -162,9 +162,6 @@ const A = {
   dagd: d => { const n = plusDagen(dagD || vandaag(), +d.r); dagD = n >= vandaag() ? null : n; tekenZij(); },
   gew: d => { const aan = !isVink(d.d, d.id); pop = aan ? 'g' + d.id : ''; S.wijzig([['vink', d.d + '_' + d.id, { aan }]]); },
   'gew-idee': d => S.wijzig([['gew', nieuwId(), { lijst: d.l, naam: d.n, volg: Date.now() }]]),
-  'gym-plus': d => { if (S.een('gym', d.d)) return meld(`Je gymsessie van ${dagNaam(d.d).toLowerCase()} staat er al.`); doe([['gym', d.d, {}]], 'Gymsessie geregistreerd.'); },
-  'gym-dag': d => { if (S.een('gym', d.d)) bevestig('Gymsessie verwijderen?', `De sessie van ${datumLang(d.d)} wordt verwijderd.`, () => doe([['gym', d.d, null]], 'Gymsessie verwijderd.')); else doe([['gym', d.d, {}]], `Gymsessie toegevoegd op ${datumKort(d.d)}.`); },
-  doel: d => { const w = Math.max(1, Math.min(14, inst().weekdoel + +d.r)); if (w !== inst().weekdoel) S.wijzig([['inst', 'app', { weekdoel: w }]]); },
   duur: d => { const f = open[open.length - 1].el.querySelector('form'); if (!f.start.value) f.start.value = nieuwBlokTijd(f.datum.value || vandaag()); f.eind.value = uurVan(mins(f.start.value) + +d.m); },
   'de-plus': d => { const l = DE.rijen[DE.rijen.length - 1], s = l && l.eind ? l.eind : '09:00'; DE.rijen.push({ start: s, eind: uurVan(Math.min(1439, mins(s) + (d.s === 'pauze' ? 15 : 60))), soort: d.s, vak: '', type: d.s === 'studie' ? 'Studeren' : '', titel: d.s === 'pauze' ? 'Pauze' : '' }); ververs('dagedit'); },
   'de-weg': d => { DE.rijen.splice(+d.i, 1); ververs('dagedit'); },
@@ -222,7 +219,7 @@ const F = {
     DE.rijen.forEach(r => { const oud = r.id && S.een('blok', r.id); const v = { datum: d, start: r.start || '', eind: r.eind || '', soort: r.soort, vak: r.soort === 'studie' ? r.vak || '' : '', type: r.soort === 'studie' ? r.type || 'Studeren' : '', titel: r.titel || '' }; if (oud && oud.vak !== v.vak) v.hst = ''; if (!oud || Object.keys(v).some(k => oud[k] !== v[k])) l.push(['blok', r.id || nieuwId(), v]); });
     if (l.length) doe(l, 'Dag bewaard.');
   },
-  inst: o => { doe([['inst', 'app', { weekdoel: Math.max(1, Math.min(14, Math.round(+o.weekdoel) || 3)), herinnerUur: o.herinnerUur }]], 'Instellingen bewaard.'); return false; },
+  inst: o => { doe([['inst', 'app', { herinnerUur: o.herinnerUur }]], 'Instellingen bewaard.'); return false; },
   import: () => { const klaar = t => { const r = leesBackup(t); if (r.fout) return fout(r.fout + ' Je huidige gegevens zijn niet gewijzigd.'); importKlaar = r; sluit(); toonDlg('importok'); }; const f = $('im-f').files[0]; if (f) { if (f.size > 2e7) return fout('Dit bestand is te groot voor een back-up.'); f.text().then(klaar, () => fout('Het bestand kon niet gelezen worden.')); } else if ($('im-t').value.trim()) klaar($('im-t').value); else fout('Kies een bestand of plak de inhoud.'); return false; },
   reset: () => { if ($('rs-t').value.trim() !== 'RESET') return false; sluitAlles(); S.allesWissen(); safe(() => localStorage.removeItem(VORIGE)); CH.log = []; CH.wacht = null; chatBewaar(); Sync.plan(0); planVan = null; Object.keys(vorigeWaarde).forEach(k => delete vorigeWaarde[k]); location.hash = 'home'; alles(); meld('Je planner is volledig gereset.'); return false; },
   chat: o => { $('ci').value = ''; chatStuur(o.t || ''); return false; },

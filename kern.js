@@ -43,18 +43,18 @@ const SCHEMA = {
   vak: { naam: T.tekst(), kort: T.tekst(), eenheid: T.tekst(30), datum: T.datum, uur: T.uur, kleur: T.kleur, optioneel: T.ja, volg: T.getal(-1e9, 1e9, 0) },
   hst: { vak: T.id, naam: T.tekst(), volg: T.getal(-1e9, 1e9, 0), status: T.getal(0, 3), moeilijk: T.getal(0, 4), geleerdOp: T.datum, herhaal: T.datums, autoH: T.datum, volgende: T.datum },
   blok: { datum: T.datum, start: T.uur, eind: T.uur, duur: T.getal(0, 1440), soort: T.keuze('studie', 'pauze', 'activiteit'), vak: T.id, hst: T.id, type: T.tekst(60), titel: T.tekst(), status: T.keuze('gepland', 'bezig', 'afgerond'), note: T.tekst(2000), gemist: T.ja },
-  dag: { avond: T.keuze('', 'gym', 'chill', 'vrij'), avondNote: T.tekst(), gestudeerd: T.keuze('', 'ja', 'nee') },
+  dag: { avond: T.keuze('', 'chill', 'vrij'), avondNote: T.tekst(), gestudeerd: T.keuze('', 'ja', 'nee') },
   taak: { titel: T.tekst(300), vak: T.id, dag: T.datum, deadline: T.datum, dl: T.id, belangrijk: T.ja, klaar: T.ja, klaarOp: T.datum, volg: T.getal(0, 1e15, 0) },
   dl: { naam: T.tekst(), beschr: T.tekst(2000), datum: T.datum, vak: T.id, prio: T.getal(1, 3, 2), klaar: T.ja, klaarOp: T.datum },
   gew: { lijst: T.keuze('ochtend', 'avond', 'supplement'), naam: T.tekst(), extra: T.tekst(), volg: T.getal(0, 1e15, 0) },
   vink: { aan: T.ja },
-  gym: { note: T.tekst(300) },
-  inst: { weekdoel: T.getal(1, 14, CONFIG.gymWeekdoel), herinnerUur: { std: CONFIG.supplementUur, ok: T.uur.ok }, stdAvond: T.keuze('', 'gym', 'chill', 'vrij'), std: { std: [], ok: v => Array.isArray(v) && v.length <= 40 && v.every(b => b && typeof b === 'object') } },
+  inst: { herinnerUur: { std: CONFIG.supplementUur, ok: T.uur.ok }, stdAvond: T.keuze('', 'chill', 'vrij'), std: { std: [], ok: v => Array.isArray(v) && v.length <= 40 && v.every(b => b && typeof b === 'object') } },
 };
-const SOORT_NAMEN = { vak: 'vakken', hst: 'hoofdstukken', blok: 'planningsblokken', dag: 'dagkeuzes', taak: 'taken', dl: 'deadlines', gew: 'gewoontes en supplementen', vink: 'afgevinkte gewoontes', gym: 'gymsessies', inst: 'instellingen' };
+const SOORT_NAMEN = { vak: 'vakken', hst: 'hoofdstukken', blok: 'planningsblokken', dag: 'dagkeuzes', taak: 'taken', dl: 'deadlines', gew: 'gewoontes en supplementen', vink: 'afgevinkte gewoontes', inst: 'instellingen' };
 const normStd = b => { const r = {}; for (const k of ['start', 'eind', 'soort', 'vak', 'type', 'titel', 'note']) { const f = SCHEMA.blok[k]; r[k] = f.ok(b[k]) ? b[k] : f.std; } return r; };
 /** Maakt van willekeurige invoer een geldig record; `fouten` vangt afgekeurde velden op. */
 function norm(kind, id, o, fouten) {
+  if (o && (o.avond === "gym" || o.stdAvond === "gym")) o = { ...o, avond: "", stdAvond: "" };   // keuze uit een vorige versie
   const r = { id };
   for (const [k, f] of Object.entries(SCHEMA[kind])) {
     if (o && o[k] !== undefined && f.ok(o[k])) r[k] = o[k];
@@ -248,7 +248,6 @@ const takenVoor = d => taken().filter(t => t.klaar ? (t.klaarOp === d || t.dag =
 /* ---- Dagelijks ---- */
 const gewoontes = l => S.alles('gew').filter(g => g.lijst === l).sort(opVolg);
 const isVink = (d, id) => !!S.een('vink', d + '_' + id)?.aan;
-const gymWeek = d => { const m = maandagVan(d); return S.alles('gym').filter(g => g.id >= m && g.id <= plusDagen(m, 6)); };
 const supplementOpen = () => { const s = gewoontes('supplement'), t = vandaag(); return s.length && nuUur() >= inst().herinnerUur ? s.filter(g => !isVink(t, g.id)) : []; };
 
 /* ---- Inzichten ---- */

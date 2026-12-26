@@ -30,7 +30,7 @@ const CONFIG = {
     { naam: 'Heel moeilijk',  uitleg: 'Dit hoofdstuk vraagt extra aandacht.' },
   ],
   activiteiten: ['Studeren', 'Herhalen', 'Samenvatten', 'Oefeningen maken', 'Proefexamen'],
-  avond: { gym: 'Gym', chill: 'Chill', vrij: 'Vrije keuze' },
+  avond: { chill: 'Chill', vrij: 'Vrije keuze' },
   prioriteiten: { 1: 'Laag', 2: 'Normaal', 3: 'Hoog' },
 
   // Voorstel voor herhalen: dagen na leren, na 1e en na 2e herhaling
@@ -38,7 +38,6 @@ const CONFIG = {
   // Hoe moeilijker, hoe sneller het voorstel (index = moeilijkheidsgraad 0–4)
   herhaalFactor: [1, 1.3, 1, 0.7, 0.5],
 
-  gymWeekdoel: 3,
   supplementUur: '08:00',
   gewoontes: [],                 // begint leeg: Marik kiest zelf
   gewoonteIdeeen: {
